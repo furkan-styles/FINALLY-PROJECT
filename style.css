@@ -1,0 +1,1513 @@
+/* =========================================
+   RENK PALETİ VE TEMALAR (DARK MODE)
+   ========================================= */
+:root {
+    /* Varsayılan (Aydınlık) Renkler */
+    --bg-color: #f0f4f8;       /* Arka plan: Açık Gri/Mavi */
+    --text-color: #2c3e50;     /* Yazı: Koyu Lacivert */
+    --card-bg: #ffffff;        /* Kartlar: Beyaz */
+    --shadow: 0 4px 15px rgba(0,0,0,0.1); /* Gölge: Hafif Siyah */
+}
+
+/* Karanlık Mod Aktif Olduğunda Bu Renkler Devreye Girer */
+body.dark-mode {
+    --bg-color: #0f172a;       /* Arka plan: Gece Mavisi */
+    --text-color: #ecf0f1;     /* Yazı: Açık Gri/Beyaz */
+    --card-bg: #1e293b;        /* Kartlar: Koyu Gri */
+    --shadow: 0 4px 15px rgba(0,0,0,0.5); /* Gölge: Daha Koyu */
+}
+
+/* Tüm siteye bu değişkenleri uygulayalım */
+body {
+    background-color: var(--bg-color) !important;
+    background-image: none !important; /* Varsa eski desenleri kaldır */
+    color: var(--text-color) !important;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Yumuşak geçiş */
+}
+
+/* Kartların rengini de değişkene bağlayalım */
+.card, .calc-card, .modal-content {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    box-shadow: var(--shadow) !important;
+}
+
+/* Karanlık modda başlıkların rengini düzelt */
+body.dark-mode h1, 
+body.dark-mode h2, 
+body.dark-mode h3 {
+    color: #ffffff !important;
+}/* --- GENEL AYARLAR VE RENKLER --- */
+:root {
+  --primary-color: #233b61;  /* Lacivert */
+  --accent-color: #f39c12;   /* Turuncu */
+  --bg-color: #f4f6f7;       /* Açık Gri Zemin */
+  --text-dark: #333333;      /* Koyu Yazı */
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+}
+
+/* ---FİYATLANDIRMA TASARIMI --- */
+
+/* 1. Kapsayıcı Kutu */
+.pricing-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.pricing-header h2 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* 2. Kartları Yan Yana Dizme  */
+.pricing-list {
+    display: flex;            /* Yan yana getirir */
+    justify-content: center;  /* Ortalar */
+    gap: 20px;                /* Aralarına boşluk koyar */
+    flex-wrap: wrap;          /* Ekrana sığmazsa alta atar */
+    margin-top: 40px;
+}
+
+/* 3. Kartın Kendisi */
+.plan {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 30px;
+    width: 300px;             /* Kart genişliği */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: relative;       /* Badge için gerekli */
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease; /* Hareket efekti süresi */
+}
+
+/* Kartın üzerine gelince */
+.plan:hover {
+    transform: translateY(-10px); /* 10px yukarı zıpla */
+    border-top: 5px solid var(--accent-color); /* Üste turuncu çizgi çek */
+}
+
+/* 4. İçerik Tasarımları */
+.price {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.plan ul {
+    list-style: none; /* Madde işaretlerini kaldır */
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.plan ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.plan ul li.disabled {
+    color: #ccc;
+    text-decoration: line-through; /* Üstü çizili */
+}
+
+/* 5. Buton Tasarımı */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 20px;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* --- ORTADAKİ KARTI ÖNE ÇIKARMA --- */
+
+.plan:nth-child(2) {
+    transform: scale(1.1); /* %10 Büyüt */
+    border: 2px solid var(--primary-color);
+    z-index: 5;
+}
+
+/* Ortadaki kartın üzerine gelince */
+.plan:nth-child(2):hover {
+    transform: scale(1.15); /* Biraz daha büyüt */
+}
+
+/* Ortadaki kartın butonu dolu olsun */
+.plan:nth-child(2) .btn {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--white);
+}
+
+/* "En Popüler" Etiketi */
+.badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-color);
+    color: white;
+    padding: 5px 15px;
+    font-size: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* 1. NAVBAR TASARIMI */
+.navbar {
+    display: flex; /* Yan yana diz */
+    justify-content: space-between; /* Sağa ve sola yasla */
+    align-items: center;
+    padding: 20px 50px;
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+
+.logo h2 {
+    color: var(--primary-color);
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--accent-color); /* Turuncu renk */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex; /* Linkleri yan yana diz */
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+.btn-nav {
+    background-color: var(--primary-color);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 5px;
+}
+
+/* 2. HERO BÖLÜMÜ */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 50px;
+    background-color: var(--bg-color);
+    min-height: 80vh; /* Ekranın %80'ini kaplasın */
+}
+
+.hero-text {
+    flex: 1; /* Yarısını kapla */
+    padding-right: 50px;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.highlight {
+    color: var(--accent-color);
+}
+
+.hero-buttons {
+    margin-top: 30px;
+}
+
+.btn.primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+    margin-right: 15px;
+}
+
+.btn.outline {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.hero-image {
+    flex: 1; /* Diğer yarıyı kapla */
+    text-align: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* 3. HİZMETLER GRID'İ */
+.services {
+    padding: 80px 50px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 Eşit Sütun */
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+
+
+
+    .navbar {
+        flex-direction: column; /* Logoyu ve menüyü alt alta al */
+        padding: 15px;
+    }
+
+    .nav-links {
+        display: flex;       /* Gizleme, göster */
+        flex-direction: column; /* Yan yana değil, alt alta diz */
+        width: 100%;        /* Genişliği yay */
+        gap: 10px;          /* Aralarını aç */
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    .nav-links li {
+        text-align: center;
+        width: 100%;
+        background-color: #f8f9fa; /* Hafif bir zemin ver ki buton gibi dursun */
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .hero-buttons .btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--primary-color);
+    color: white;
+    margin-top: 50px;
+}
+/* =========================================
+   - EKİBİMİZ SAYFASI STİLLERİ -
+   ========================================= */
+
+/* Genel Yerleşim ve Başlık */
+.team-header {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #f4f4f4; /* Senin temana göre değiştir */
+}
+
+/* Flexbox Konteyner - Kartları Hizalar */
+.team-container {
+    display: flex;             /* Kartları yan yana dizer */
+    flex-wrap: wrap;           /* Sığmayanları alt satıra atar */
+    justify-content: center;   /* Kartları ortalar */
+    gap: 30px;                 /* Kartlar arası boşluk */
+    padding: 50px;
+    min-height: 60vh;
+}
+
+/* KART YAPISI (3D Sahne) */
+.card {
+    background-color: transparent;
+    width: 300px;
+    height: 400px;
+    perspective: 1000px; /* 3D derinlik algısı yaratır [cite: 42] */
+}
+
+/* Kartın İç Kısmı (Dönecek Olan Kapsayıcı) */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s; /* Dönüş animasyonu süresi [cite: 43] */
+    transform-style: preserve-3d; /* 3D dönüşü korur */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+/* Mouse Üzerine Gelince  */
+.card:hover .card-inner {
+    transform: rotateY(180deg); /* Y ekseninde 180 derece döndür  */
+}
+
+/* Kartın Ön ve Arka Yüzleri */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Arka yüzü gizle */
+    backface-visibility: hidden;         /* Arka yüzü gizle */
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ön Yüz Tasarımı */
+.card-front {
+    background-color: #fff;
+    color: #333;
+}
+
+.card-front img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #3498db; /* Tema rengin */
+}
+
+/* Arka Yüz Tasarımı ( */
+.card-back {
+    background-color: #3498db; /* Arka plan rengi */
+    color: white;
+    transform: rotateY(180deg); /* Başlangıçta ters durmalı */
+}
+
+/* Sertifika Görseli Ayarları */
+.cert-img {
+    width: 80%;
+    margin-top: 15px;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Mobil Uyum */
+@media (max-width: 768px) {
+    .team-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+@media (max-width: 768px) {
+    
+    
+    .nav-links {
+        flex-direction: column; /* Alt alta diz */
+        align-items: center;    /* Ortaya hizala (Sola-Sağa yapışmasın) */
+        width: 100%;            /* Kapsayıcı tam genişlik olsun */
+        gap: 15px;              /* Butonların arasını aç */
+        padding: 20px 0;        /* Üstten alttan boşluk ver */
+    }
+
+    .nav-links li {
+        width: 100%;            /* Liste elemanı geniş */
+        text-align: center;     /* İçindekini ortala */
+    }
+
+    .nav-links li a {
+        display: inline-block;  /* Blok değil, kutu gibi davran */
+        width: 70%;             /* Ekranın sadece %70'ini kapla  */
+        padding: 10px;          /* Biraz iç boşluk */
+        border-radius: 20px;    /* Köşeleri yuvarla, modern dursun */
+        margin: 0 auto;         /* Ortala */
+    }
+
+   
+    .hero-text h1 {
+        font-size: 2rem !important; /* Yazıyı biraz küçült */
+        line-height: 1.2;
+        width: 100%;                /* Genişliği sınırla */
+        padding: 0 15px;            /* Kenarlardan boşluk bırak */
+        word-wrap: break-word;      /* Kelime sığmazsa aşağı at */
+        text-align: center;         /* Ortala */
+    }
+    
+    .hero-text p {
+        font-size: 1rem;
+        padding: 0 20px;
+        text-align: center;
+    }
+}
+
+/* TABLET (768px ve altı) */
+@media (max-width: 768px) {
+    
+    /* 1. NAVBAR DÜZENİ */
+    .navbar {
+        flex-direction: column; /* Logoyu ve menüyü alt alta al */
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: column; /* Yan yana değil, alt alta diz */
+        width: 100%;            /* Genişliği yay */
+        gap: 15px;              /* Butonların arasını aç */
+        padding: 0;
+        margin-top: 10px;
+    }
+
+    
+    .nav-links li {
+        width: 100%;            /* Liste elemanı geniş */
+        text-align: center;     /* İçindekini ortala */
+        background-color: transparent; 
+        padding: 0;             
+    }
+    .nav-links li a {
+        display: inline-block;  /* Blok gibi davran */
+        width: 70%;             /* Ekranın %70'ini kapla  */
+        padding: 12px;          /* Biraz iç boşluk */
+        background-color: var(--primary-color); /* Lacivert buton */
+        color: white;           /* Beyaz yazı */
+        border-radius: 50px;    /* Tam yuvarlak kenarlar */
+        margin: 0 auto;         /* Ortala */
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Hafif gölge */
+    }
+
+    /* "Ekibimiz" gibi aktif buton farkı */
+    .nav-links li a:hover, 
+    .nav-links li a.active {
+        background-color: var(--accent-color); /* Üzerine gelince turuncu olsun */
+        color: white;
+    }
+
+  
+    .hero {
+        flex-direction: column-reverse; /* Resmi üste, yazıyı alta al */
+        text-align: center;
+        padding: 40px 20px;
+        height: auto; /* Yüksekliği serbest bırak */
+    }
+
+    .hero-text {
+        padding-right: 0;
+        margin-top: 30px;
+        width: 100%;
+    }
+    
+    .hero-text h1 {
+        font-size: 2rem !important; /* Yazıyı küçült */
+        line-height: 1.3;
+        word-wrap: break-word;      /* Kelime sığmazsa aşağı at */
+        width: 100%;
+    }
+
+    .hero-text p {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column; /* Butonları alt alta al */
+        align-items: center;
+        gap: 10px;
+    }
+
+    .hero-buttons .btn {
+        width: 80%; /* Butonlar geniş olsun */
+        margin: 0;
+    }
+
+    /* 3. GRID VE TAKIM SAYFASI */
+    .grid-container, 
+    .team-container {
+        grid-template-columns: 1fr; /* Tek sütuna düşür */
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 100%; /* Kartlar mobilde tam genişlik olsun */
+        max-width: 350px; /* Ama çok da devasa olmasın */
+    }
+}
+@media (min-width: 769px) {
+
+    .hero-buttons {
+        display: flex;         /* Esnek kutu yap */
+        flex-direction: row;   /* Yan yana diz */
+        justify-content: flex-start; /* Sola yasla */
+        gap: 15px;             /* Aralarını aç */
+    }
+
+    .hero-buttons .btn {
+        width: auto !important; /* ZORLA: Tam genişliği iptal et */
+        display: inline-block;  /* Kutu gibi davran */
+        padding: 12px 30px;     /* İç boşluk ver */
+        min-width: 150px;       /* Çok küçülmesin */
+    }
+    .navbar {
+        flex-direction: row !important; /* Yan yana zorla */
+        padding: 20px 50px;
+    }
+
+    .nav-links {
+        flex-direction: row !important; /* Linkleri yan yana al */
+        width: auto !important;         /* Genişliği serbest bırak */
+        gap: 30px;
+        margin-top: 0;
+        background-color: transparent;  /* Arka planı temizle */
+    }
+
+    .nav-links li {
+        width: auto !important; /* Kutuları daralt */
+        padding: 0;
+    }
+
+    .nav-links li a {
+        width: auto !important; /* Butonları yazı kadar yap */
+        background-color: transparent; /* Mobildeki rengi sil */
+        color: var(--text-dark); /* Rengi normale çevir */
+        box-shadow: none;
+    }
+
+    /* Aktif buton veya hover için renk ayarı */
+    .nav-links li a:hover,
+    .nav-links li a.active {
+        color: var(--accent-color);
+        background-color: transparent;
+    }
+
+    /* "Giriş Yap" butonunu özel koru */
+    .btn-nav {
+        background-color: var(--primary-color) !important;
+        color: white !important;
+        padding: 10px 25px !important;
+        border-radius: 5px !important;
+    }
+}
+.responsive-logo {
+    max-width: 100%;   
+    height: auto;      
+    display: block;    
+    margin: 30px auto; 
+}
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column !important; /* Tersine çevirmeyi iptal et, normal sırala */
+        align-items: center; 
+    }
+    
+    .calc-card {
+        margin-top: 40px !important; /* Daha Fazla Bilgi butonu ile arasına boşluk bırak */
+        width: 95% !important; 
+        margin-bottom: 30px;
+    }
+}
+
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px; right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #333;
+}
+
+.close-modal:hover { color: red; }
+
+.calc-card {
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 16px; /* Modern yuvarlak köşeler */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08); /* Yumuşak, derin ve şık bir gölge */
+    border-top: 5px solid #f39c12; /* Sitenin temasına uygun turuncu/sarı vurgu */
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.calc-card h3 {
+    color: #1a252f; /* Koyu lacivert başlık */
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.calc-card .form-group {
+    margin-bottom: 20px;
+}
+
+.calc-card label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 8px;
+}
+
+
+.calc-card input[type="number"], 
+.calc-card select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0; /* Açık gri zarif çerçeve */
+    border-radius: 8px; /* Yuvarlak kutucuklar */
+    font-size: 1rem;
+    color: #2d3748;
+    background-color: #f8fafc;
+    transition: all 0.3s ease; /* Tıklayınca yumuşak geçiş efekti */
+    font-family: inherit;
+}
+
+
+.calc-card input[type="number"]:focus, 
+.calc-card select:focus {
+    border-color: #f39c12; /* Tıklanan kutunun etrafı turuncu olsun */
+    background-color: #ffffff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.15); /* Hafif turuncu parlama */
+}
+
+/* Checkbox (Onay Kutusu) Düzeni */
+.calc-card .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s;
+}
+
+.calc-card .checkbox-group:hover {
+    border-color: #cbd5e1; /* Üzerine gelince belirginleşsin */
+}
+
+.calc-card .checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #f39c12; /* Checkbox tik rengini turuncu yap */
+    cursor: pointer;
+}
+
+.calc-card .checkbox-group label {
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* Sonuç Ekranı Vurgusu */
+.result-box {
+    margin-top: 25px;
+    padding: 18px;
+    background: #1a252f; /* Koyu lacivert arka plan */
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); /* İçeri doğru gölge */
+}
+
+.result-box h4 {
+    color: #ffffff; /* Beyaz yazı */
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+@media (min-width: 769px) {
+    .calc-card {
+        margin-top: -40px !important; 
+        transform: scale(0.95); 
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-text {
+        padding-right: 40px; /* Makineyle arasına nefes alma boşluğu */
+    }
+    .hero-text h1 {
+        font-size: 3.5rem !important; /* Başlığı devasa yap (        line-height: 1.1;
+        margin-bottom: 20px;
+    }
+    .hero-text p {
+        font-size: 1.25rem !important; /* Açıklama metnini daha okunaklı yap */
+        color: #4a5568;
+        max-width: 90%;
+    }
+    /* Butonları da yazılara uydurup biraz büyütelim */
+    .hero-buttons .btn {
+        padding: 15px 35px;
+        font-size: 1.1rem;
+    }
+}
+
+body {
+    background-color: #f8fafc; /* Tertemiz buz beyazı/gri */
+    /* Sol üstten hafif turuncu, sağ üstten hafif mavi/lacivert ışık vurması */
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(243, 156, 18, 0.08) 0px, transparent 40%),
+        radial-gradient(at 100% 0%, rgba(26, 37, 47, 0.08) 0px, transparent 40%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.navbar {
+    background-color: #1a252f !important; /* Markanın asil laciverti */
+    padding: 15px 50px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Hafif gölge */
+}
+
+/* Menüdeki yazıların beyaz kalmasını garantileme */
+.navbar .nav-links li a {
+    color: #ffffff;
+}
+
+.navbar .nav-links li a:hover {
+    color: #f39c12; /* Üstüne gelince turuncu olsun */
+}
+
+.navbar .logo h2 {
+    color: #ffffff;
+}
+
+
+
+.navbar .nav-links li a {
+    background: transparent !important; /* Beyaz kutuyu yok eder */
+    color: #ffffff !important;          /* Yazı rengi net beyaz */
+    font-size: 1.15rem !important;      /* Eskisine göre biraz daha büyük */
+    font-weight: 500 !important;        /* Hafif dolgun */
+    padding: 10px 15px !important;      /* Rahat tıklama alanı */
+    transition: color 0.3s ease !important;
+}
+
+
+
+
+.navbar .nav-links li,
+.navbar .nav-links li a {
+    background: none !important;
+    background-color: transparent !important;
+    border: none !important; /* Varsa eski çerçeveleri de sil */
+    box-shadow: none !important;
+}
+
+/* Sadece yazıları beyaz ve büyük yapıyoruz */
+.navbar .nav-links li a {
+    color: #ffffff !important;          
+    font-size: 1.15rem !important;      
+    font-weight: 500 !important;        
+    padding: 10px 15px !important;      
+    transition: color 0.3s ease !important;
+}
+
+/* Üstüne gelince yazı turuncu olsun */
+.navbar .nav-links li a:hover {
+    color: #f39c12 !important;          
+}
+
+/* Giriş Yap butonu kutu olarak kalmaya devam etsin */
+.navbar .nav-links li a.btn-nav {
+    background-color: #2c3e50 !important; 
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+}
+
+.navbar .nav-links li a.btn-nav:hover {
+    background-color: #f39c12 !important; 
+}
+
+
+.navbar .nav-links li a {
+    font-size: 1.35rem !important; /* 1.15'ten 1.35'e çıkardık, bayağı iri olacak */
+    font-weight: 600 !important;   /* Daha tok ve etli dursun diye kalınlaştırdık */
+}
+
+
+@media (min-width: 1024px) {
+    .hero-text h1 {
+        font-size: 4.2rem !important; /* 3.5'ten 4.2'ye fırlattık (Devasa olacak) */
+        line-height: 1.15 !important;
+    }
+    .hero-text p {
+        font-size: 1.4rem !important; /* Altındaki açıklama yazısını da büyüttük */
+        max-width: 95% !important;    /* Yazı büyüdüğü için sağa sola taşmasın diye alan açtık */
+    }
+}
+
+#scrollTopBtn {
+  display: none; /* Başlangıçta gizli (Javascript açacak) */
+  position: fixed; /* Sayfaya çivi gibi çakılı kalsın */
+  bottom: 30px; /* Sayfanın altından 30px yukarıda */
+  right: 30px; /* Sayfanın sağından 30px içeride */
+  z-index: 9999; /* Diğer her şeyin üstünde dursun */
+  border: none;
+  outline: none;
+  background-color: #f39c12; /* Bizim meşhur Nexus Turuncusu */
+  color: white; /* Ok işareti beyaz olsun */
+  cursor: pointer; /* Üstüne gelince el işareti çıksın */
+  padding: 15px; /* Butonun genişliği */
+  border-radius: 50%; /* Tam yuvarlak olsun */
+  font-size: 18px; /* Okun boyutu */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Hafif bir gölge verelim */
+  transition: all 0.3s ease; /* Renk değişimi yumuşak olsun */
+}
+
+
+#scrollTopBtn:hover {
+  background-color: #2c3e50; /* Rengi Laciverte dönsün */
+  transform: translateY(-5px); /* Hafifçe yukarı zıplasın */
+}
+
+body.dark-mode h1, 
+body.dark-mode h2, 
+body.dark-mode h3, 
+body.dark-mode h4, 
+body.dark-mode h5, 
+body.dark-mode p, 
+body.dark-mode span, 
+body.dark-mode li,
+body.dark-mode label {
+    color: #e2e8f0 !important; /* Parlak beyaz yerine yumuşak gri-beyaz */
+}
+
+
+body.dark-mode .btn.outline {
+    border: 2px solid #ffffff !important;
+    color: #ffffff !important;
+    background: transparent !important;
+}
+
+/* Üstüne gelince (Hover) */
+body.dark-mode .btn.outline:hover {
+    background-color: #ffffff !important;
+    color: #0f172a !important; /* Yazısı lacivert olsun */
+}
+
+
+body.dark-mode .card, 
+body.dark-mode .calc-card, 
+body.dark-mode .modal-content, 
+body.dark-mode .app-container,
+body.dark-mode .pricing-card, /* Paket kartları varsa */
+body.dark-mode .team-card     /* Ekip kartları varsa */
+{
+    background-color: #1e293b !important; /* Koyu Lacivert/Gri */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6) !important; /* Gölgeyi belirginleştir */
+    border: 1px solid #334155; /* İnce bir çerçeve ekle ki karışmasın */
+}
+
+/* 4. FORM KUTULARI (Input'lar) */
+/* Beyaz kutu göz almasın */
+body.dark-mode input, 
+body.dark-mode select, 
+body.dark-mode textarea {
+    background-color: #0f172a !important; /* Çok koyu zemin */
+    color: #ffffff !important;
+    border: 1px solid #475569 !important;
+}
+
+/* 5. NAVBAR (Üst Menü) */
+/* Menü linklerini beyaz yap */
+body.dark-mode .navbar .nav-links a {
+    color: #ffffff !important;
+}
+/* Giriş Yap butonu */
+body.dark-mode .navbar .btn-nav {
+    border-color: #f39c12 !important;
+    color: #f39c12 !important;
+}
+
+/* 6. TABLOLAR (Varsa) */
+body.dark-mode th, 
+body.dark-mode td {
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+
+/* 1. KARTLARIN ARKA PLANINI KOYULAŞTIR */
+/* Normalde beyaz olan kartları, gece modunda koyu lacivert yapıyoruz */
+body.dark-mode .card, 
+body.dark-mode .team-card {
+    background-color: #1e293b !important; /* Koyu Lacivert Zemin */
+    border: 2px solid #2c3e50 !important; /* Çerçeve rengi */
+    box-shadow: 0 0 20px rgba(243, 156, 18, 0.1) !important; /* Hafif turuncu parlama */
+}
+
+/* 2. KARTIN ÜZERİNE GELİNCE (HOVER) */
+/* Mouse ile üstüne gelince çerçeve Turuncu yansın */
+body.dark-mode .card:hover, 
+body.dark-mode .team-card:hover {
+    border-color: #f39c12 !important; /* Nexus Turuncusu */
+    box-shadow: 0 0 30px rgba(243, 156, 18, 0.4) !important; /* Parlama artsın */
+    transform: translateY(-10px); /* Hafif yukarı kalksın */
+}
+
+/* 3. İSİMLER (Elon Musk, Furkan Aydın vb.) */
+/* İsimler beyaz olsun ki okunsun */
+body.dark-mode .card h3,
+body.dark-mode .team-card h3 {
+    color: #ffffff !important;
+}
+
+/* 4. UNVANLAR (Genel Müdür vb.) */
+/* Unvanlar açık gri olsun */
+body.dark-mode .card p,
+body.dark-mode .team-card p {
+    color: #cbd5e1 !important;
+}
+
+/* 5. ÜSTTEKİ BAŞLIK YAZILARI */
+/* Sayfanın tepesindeki "Geleceği Kodlayan Ekip" yazısı */
+body.dark-mode header h1,
+body.dark-mode .team-header h1 {
+    color: #f39c12 !important; /* Başlık Turuncu olsun */
+}
+
+body.dark-mode header p,
+body.dark-mode .team-header p {
+    color: #e2e8f0 !important; /* Açıklama yazısı beyaz/gri */
+}
+
+
+/* 1. ÜSTTEKİ BEYAZ ŞERİDİ KALDIR (Header Arka Planı) */
+/* "Geleceği Kodlayan Ekip" yazısının olduğu o beyaz alanı şeffaf yapıyoruz */
+body.dark-mode header,
+body.dark-mode .team-header {
+    background-color: transparent !important; /* Arkadaki koyu renk görünsün */
+    background-image: none !important;
+}
+
+/* 2. KARTLARIN ARKA PLANINI LACİVERT YAP */
+/* Hem normal kartlar hem de dönen kartların (varsa) ön/arka yüzü */
+body.dark-mode .card,
+body.dark-mode .team-card,
+body.dark-mode .flip-card-front, /* Dönen kartın ön yüzü */
+body.dark-mode .flip-card-back,  /* Dönen kartın arka yüzü */
+body.dark-mode .flip-card-inner {
+    background-color: #1e293b !important; /* Koyu Lacivert */
+    color: #ffffff !important; /* Yazılar Beyaz */
+    border: 1px solid #334155 !important; /* İnce Çerçeve */
+}
+
+/* 3. KARTIN İÇİNDEKİ YAZILARI KURTAR */
+/* İsimler ve unvanlar beyaz olsun */
+body.dark-mode .card h3,
+body.dark-mode .card h4,
+body.dark-mode .card p,
+body.dark-mode .flip-card-front h3,
+body.dark-mode .flip-card-back p {
+    color: #ffffff !important;
+}
+
+/* 4. HOVER (ÜZERİNE GELİNCE) PARLAMA */
+body.dark-mode .card:hover,
+body.dark-mode .flip-card-inner:hover {
+    box-shadow: 0 0 25px rgba(243, 156, 18, 0.3) !important; /* Turuncu parlama */
+    border-color: #f39c12 !important; /* Turuncu çerçeve */
+}
+
+/* 5. RESİM ÇERÇEVESİNİ DÜZELT */
+/* Resmin etrafındaki beyazlığı kaldırıp koyu yapalım */
+body.dark-mode .img-box, 
+body.dark-mode .card img {
+    background-color: #1e293b !important;
+    border-color: #f39c12 !important; /* Resim çerçevesi de turuncu olsun */
+}
+
+
+/* 1. KARTIN KENDİSİNİ VE İÇİNDEKİ TÜM KUTULARI KOYU YAP */
+/* Kartın içi, dışı, dönen yüzü... Ne varsa koyu lacivert olsun */
+body.dark-mode .card,
+body.dark-mode .team-card,
+body.dark-mode .box, 
+body.dark-mode .content,
+body.dark-mode .inner-box {
+    background-color: #1e293b !important; /* Koyu Lacivert */
+    background: #1e293b !important; /* Arka plan resmi varsa onu da ezer */
+    border-color: #334155 !important;
+}
+
+
+/* Kartın içindeki Başlıklar (h3, h4) ve Paragraflar (p, span) */
+body.dark-mode .card h3,
+body.dark-mode .card h4,
+body.dark-mode .card p,
+body.dark-mode .card span,
+body.dark-mode .team-card h3,
+body.dark-mode .team-card p {
+    color: #ffffff !important; /* BEMBEYAZ olsun */
+}
+
+/* 3. POZİSYON YAZISINI BİRAZ GRİ YAP (Hiyerarşi olsun) */
+/* İsim beyaz parlasın, altındaki "Genel Müdür" yazısı hafif gri olsun */
+body.dark-mode .card p,
+body.dark-mode .card span {
+    color: #cbd5e1 !important; /* Açık gümüş rengi */
+}
+
+/* 4. İNATÇI BEYAZ ARKA PLANLARI SİL */
+/* Bazen framework'ler 'bg-white' diye gizli sınıflar koyar, onları ezelim */
+body.dark-mode [class*="bg-white"] {
+    background-color: #1e293b !important;
+}
+
+/* 5. RESMİN ETRAFINDAKİ HALKAYI GÜZELLEŞTİR */
+body.dark-mode .card img,
+body.dark-mode .img-box {
+    border: 3px solid #f39c12 !important; /* Nexus Turuncusu Çerçeve */
+    padding: 3px !important;
+    background-color: transparent !important; /* Resim arkası şeffaf olsun */
+}
+
+/* 1. ÜSTTEKİ DEV BEYAZ ALANI YOK ET (Şeffaf Yap) */
+/* Böylece alttaki ana lacivert renk ortaya çıkacak */
+body.dark-mode header,
+body.dark-mode section,
+body.dark-mode .container,
+body.dark-mode .team-area {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* 2. KARTIN DIŞ ÇERÇEVESİNİ LACİVERT YAP */
+body.dark-mode .card,
+body.dark-mode .team-card {
+    background-color: #1e293b !important;
+    border: 1px solid #334155 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+}
+
+/* 3. SİHİRLİ DOKUNUŞ: KARTIN İÇİNDEKİ BEYAZLIĞI ŞEFFAF YAP */
+/* Kartın içindeki hiçbir 'div' kendi beyaz rengini kullanamaz! */
+body.dark-mode .card div,
+body.dark-mode .team-card div {
+    background-color: transparent !important; 
+}
+
+/* 4. YAZILARI BEYAZ YAP Kİ OKUNSUN (Tüm Başlıklar ve Paragraflar) */
+body.dark-mode .card h1, 
+body.dark-mode .card h2, 
+body.dark-mode .card h3, 
+body.dark-mode .card p, 
+body.dark-mode .card span,
+body.dark-mode header h1,
+body.dark-mode header p,
+body.dark-mode section h1,
+body.dark-mode section p {
+    color: #ffffff !important;
+}
+
+/* 5. RESİMLERİN ÇEVRESİNE TURUNCU DETAY */
+body.dark-mode .card img,
+body.dark-mode .team-card img {
+    border: 3px solid #f39c12 !important;
+    padding: 3px !important;
+    background-color: transparent !important;
+}
+
+/* 1. KARTLARIN ANA GÖVDESİNİ LACİVERT YAP */
+body.dark-mode .card,
+body.dark-mode .team-card,
+body.dark-mode .pricing-card,
+body.dark-mode .package-card {
+    background-color: #1e293b !important;
+    border: 1px solid #334155 !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+}
+
+/* 2. SİHİRLİ VURUŞ: İÇERİDEKİ İNATÇI BEYAZ KUTULARI ŞEFFAF YAP */
+/* Kartın içindeki her şeyin arka planını silip alttaki laciverti çıkarıyoruz */
+/* (Butonlar ve resimler bozulmasın diye onları hariç tuttuk) */
+body.dark-mode .card *:not(.btn):not(button):not(img),
+body.dark-mode .team-card *:not(.btn):not(button):not(img),
+body.dark-mode .pricing-card *:not(.btn):not(button):not(img) {
+    background-color: transparent !important;
+}
+
+
+/* Paketlerin Fiyatları Şık Dursun Diye Turuncu Yapıyoruz */
+body.dark-mode .pricing-card h2,
+body.dark-mode .pricing-card .price {
+    color: #f39c12 !important;
+}
+
+/* Paketlerdeki "İncele" ve "İletişime Geç" butonlarını beyaz/okunur yapalım */
+body.dark-mode .pricing-card .btn,
+body.dark-mode .pricing-card a,
+body.dark-mode .card .btn {
+    border: 2px solid #ffffff !important;
+    color: #ffffff !important;
+}
+
+/* 4. "ANA SAYFAYA DÖN" BUTONUNU KARANLIKTAN KURTAR */
+/* Sayfanın en altındaki "Ana Sayfaya Dön" butonunu turuncuyla parlatıyoruz */
+body.dark-mode a[href="index.html"] {
+    border: 2px solid #f39c12 !important;
+    color: #f39c12 !important;
+    background-color: transparent !important;
+    border-radius: 8px; /* Köşeleri biraz yumuşat */
+}
+
+/* (Önemli: Navbar'daki 'Ana Sayfa' yazısı üstteki koddan etkilenip bozulmasın diye onu koruyoruz) */
+body.dark-mode .navbar a[href="index.html"],
+body.dark-mode .nav-links a[href="index.html"] {
+    border: none !important;
+    color: #ffffff !important;
+}
+
+
+/* 1. PLAN KUTULARINI LACİVERT YAP */
+body.dark-mode .plan {
+    background-color: #1e293b !important;
+    border: 1px solid #334155 !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+}
+
+/* 2. KUTU İÇİNDEKİ YAZILARI BEYAZ YAP */
+body.dark-mode .plan h3,
+body.dark-mode .plan li {
+    color: #ffffff !important;
+}
+
+/* 3. FİYATLARI MARKANIN RENGİ (TURUNCU) YAP */
+body.dark-mode .plan .price {
+    color: #f39c12 !important;
+}
+
+/* Olmayan özelliklerin (üstü çizili) rengini hafif gri yapalım ki karışmasın */
+body.dark-mode .plan li.disabled {
+    color: #94a3b8 !important;
+}
+
+/* 4. KART BUTONLARINI DÜZELT (İncele ve İletişime Geç) */
+body.dark-mode .plan .btn:not(.primary) {
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+}
+body.dark-mode .plan .btn:not(.primary):hover {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+/* 5. "ANA SAYFAYA DÖN" BUTONUNU KURTAR (İnline zırhı deliyoruz) */
+body.dark-mode a[href="index.html"].btn {
+    color: #f39c12 !important;
+    border-color: #f39c12 !important;
+}
+
+.navbar {
+    height: auto !important;       /* 60px YERİNE auto YAPTIK */
+    min-height: 60px !important;   /* Bu kalabilir */
+    max-height: none !important;   /* 60px YERİNE none YAPTIK (Artık uzayabilir) */
+    padding: 0 50px !important;    
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar .logo h2 {
+    font-size: 1.4rem !important; 
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+
+.navbar .nav-links li a {
+    font-size: 0.95rem !important; 
+    text-decoration: none !important;
+}
+
+/* İŞTE GERİ GELEN "BURADAYIM" IŞIĞI 📍 */
+.navbar .nav-links li a.active {
+    color: #f39c12 !important; 
+    font-weight: bold !important; 
+    border-bottom: 2px solid #f39c12 !important; 
+    padding-bottom: 5px !important; 
+}
+
+
+/* Sadece input ve select kutularını lacivert yap */
+body.dark-mode #sayfaSayisi, 
+body.dark-mode #tasarimTipi {
+    background-color: #1e293b !important; /* Lacivert arka plan */
+    color: #ffffff !important;           /* Beyaz yazı */
+    border: 1px solid #334155 !important; /* Hafif belirgin kenarlık */
+}
+
+/* Seçeneklerin (checkbox) yanındaki yazılar da görünür kalsın */
+body.dark-mode label {
+    color: #ffffff !important;
+}
+
+
+/* Checkbox'ların içinde bulunduğu o beyaz satırları lacivert yapar */
+body.dark-mode .checkbox-group, 
+body.dark-mode .option-item,
+body.dark-mode .currency-converter div[style*="background-color: white"],
+body.dark-mode .currency-converter div[style*="background-color: #fff"] {
+    background-color: #1e293b !important; /* İstediğin lacivert tonu */
+    color: #ffffff !important;           /* Yazılar bembeyaz */
+    border: 1px solid #334155 !important; /* Hafif belirgin kenarlık */
+    border-radius: 8px !important;       /* Köşeleri yumuşat */
+}
+
+/* Eğer bu kutular label ise onları da kapsayalım */
+body.dark-mode .currency-converter label {
+    color: #ffffff !important;
+}
+
+
+/* Kartları içine alan o ana bölümü hedef alıyoruz */
+section, .features, .features-grid, .why-us, .services-container {
+    display: flex !important;
+    flex-direction: row !important; /* Yan yana diz */
+    justify-content: center !important; /* Yatayda TAM ORTALA */
+    align-items: center !important; /* Dikeyde hizala */
+    flex-wrap: wrap !important; /* Ekran küçülünce alt alta geçsin */
+    width: 100% !important;
+    margin: 40px auto !important;
+    gap: 25px !important; /* Aralarındaki boşluk */
+}
+
+/* Kartların kendisi sağa sola kaymasın diye */
+.card {
+    margin: 0 !important; /* Dış boşlukları sıfırla ki justify-content çalışsın */
+    display: inline-block !important;
+    vertical-align: top !important;
+}
+
+
+.mode-switch {
+    /* 1. DIŞ KASA (SİLİNDİR) */
+    width: 64px;  /* Genişliği biraz artırdık, ferahlasın */
+    height: 32px; /* Yüksekliği topa göre ayarladık */
+    background-color: #233b61 !important; /* Aydınlık modda arka plan Lacivert */
+    border-radius: 50px;
+    position: relative; /* İçindekileri buna göre hizalayacağız */
+    cursor: pointer;
+    transition: all 0.4s ease;
+    
+    /* İçindeki topu dikeyde tam merkeze almak için */
+    display: flex;
+    align-items: center;
+    /* Kenarlardan hafif boşluk bırak ki top kenara yapışmasın */
+    padding: 2px; 
+}
+
+.switch-ball {
+    /* 2. İÇİNDEKİ KAYAN TOP */
+    width: 28px;  /* Silindirden 4px küçük (üst/alt 2px boşluk kalır) */
+    height: 28px;
+    background-color: #ffffff !important; /* Aydınlık modda top Beyaz */
+    border-radius: 50%;
+    
+    /* Konumlandırma: Artık 'absolute' ve 'left' yerine margin ile iteceğiz */
+    position: relative;
+    margin-left: 0; /* Başlangıçta solda */
+    
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* İkonları topun tam ortasına koymak için */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Hafif bir gölge ile derinlik katalım */
+}
+
+/* İKON RENKLERİ VE BOYUTLARI */
+.moon-icon { 
+    opacity: 1; 
+    color: #f39c12 !important; /* Ay Turuncu */
+    font-size: 16px; /* İkonu biraz büyüttük */
+    position: absolute; /* Üst üste binsinler */
+}
+.sun-icon { 
+    opacity: 0; 
+    color: #ffffff !important; /* Güneş Beyaz (Lacivert top üstünde) */
+    font-size: 16px;
+    position: absolute;
+}
+
+/* 🌑 2. TIKLAYINCA (KARANLIK MOD) */
+body.dark-mode .mode-switch {
+    background-color: #ffffff !important; /* Silindir arkası Beyaz oldu */
+    border: 2px solid #e0e0e0; /* Beyaz zeminde kaybolmasın diye çerçeve */
+}
+
+body.dark-mode .switch-ball {
+    /* KAYDIRMA MESAFESİ: Silindir (64px) - Top (28px) - Kenar Boşlukları */
+    transform: translateX(32px); 
+    background-color: #233b61 !important; /* Top Lacivert oldu */
+}
+
+body.dark-mode .moon-icon { opacity: 0; transform: rotate(90deg); /* Geçişte ikon dönsün */ }
+body.dark-mode .sun-icon { opacity: 1; transform: rotate(0); }
+
+.team-header {
+    display: flex !important;
+    flex-direction: column !important; /* Turuncu başlığı üste, açıklamayı alta alır */
+    align-items: center !important;    /* İçeriği yatayda tam merkeze hizalar */
+    text-align: center !important;     /* Yazıların kendi içinde de ortalı durmasını sağlar */
+    padding: 50px 20px !important;     /* Üstten ve yanlardan ferah bir boşluk bırakır */
+    width: 100% !important;
+}
+
+.team-header h1 {
+    font-size: 2.5rem !important;      /* Başlık boyutunu ayarlar */
+    margin-bottom: 10px !important;    /* Altındaki metinle arasını açar */
+}
+
+.team-header p {
+    max-width: 700px !important;       /* Metnin çok yayılarak okunurluğun bozulmasını engeller */
+    line-height: 1.6 !important;       /* Satır aralığını rahatlatır */
+}
+.navbar {
+    height: auto !important;       /* 60px YERİNE auto YAPTIK */
+    min-height: 60px !important;   /* Bu kalabilir */
+    max-height: none !important;   /* 60px YERİNE none YAPTIK (Artık uzayabilir) */
+    padding: 0 50px !important;    
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+@media screen and (max-width: 768px) {
+    /* 1. Silindiri taşıyan kutunun bilgisayardan kalan ayarlarını ez */
+    .nav-links li:last-child {
+        margin: 15px 0 0 0 !important; /* Ekibimiz linkinin altına 15px boşluk bırak */
+        padding: 0 !important;
+        display: flex !important;
+        justify-content: center !important; /* İçindeki silindiri yatayda tam ortaya koy */
+        width: 100% !important;
+    }
+
+    /* 2. Silindirin kendisini merkeze kilitle */
+    .mode-switch {
+        margin: 0 auto !important; /* Sağı solu eşitle, tam merkeze otur */
+        position: relative !important;
+    }
+}
+
+
+/* 1. LOGO: 'NEXUS' Turuncu, 'HOST' Beyaz Olsun */
+body.dark-mode .navbar .logo h2 {
+    color: #f39c12 !important; /* NEXUS kısmı turuncu parlar */
+}
+
+body.dark-mode .navbar .logo h2 span {
+    color: #ffffff !important; /* HOST kısmı beyaz kalır (Kontrast için) */
+}
+
+/* 2. ANA BAŞLIK: 'Işık Hızında' Kısmı Turuncu Olsun */
+/* Hem .hero hem de .hero-text sınıflarını garantiye alıyoruz */
+body.dark-mode .hero h1 span,
+body.dark-mode .hero-text h1 span {
+    color: #f39c12 !important; /* Işık Hızında yazısı gece modunda alev alsın */
+}
+
+/* Ekran boyutu ne olursa olsun karanlık modda bu kutular koyu kalacak */
+body.dark-mode .calc-card,
+body.dark-mode .calculator-box,
+body.dark-mode .pricing-container .plan {
+    background-color: #1e293b !important; /* Koyu lacivert */
+    color: #ffffff !important; /* Beyaz yazı */
+    border: 1px solid #334155 !important; /* İnce karanlık çerçeve */
+}
+
+/* Kutunun içindeki yazıları da büyük ekranda garantiye alalım */
+body.dark-mode .calc-card h3,
+body.dark-mode .calc-card label,
+body.dark-mode .calculator-box h3,
+body.dark-mode .calculator-box label {
+    color: #ffffff !important;
+}
+
+.section-title, 
+.features-section h2, 
+.services h2 {
+    width: 100% !important;        /* Tüm satırı tek başına kaplamasını emreder */
+    text-align: center !important; /* Metni o devasa ekranın tam ortasına kilitler */
+    margin-bottom: 40px !important;/* Altındaki kartların üstüne binmesin diye boşluk bırakır */
+    display: block !important;     /* Flex (yan yana dizilme) mantığından koparır */
+}
